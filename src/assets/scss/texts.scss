@@ -50,6 +50,7 @@ h4,
   margin-bottom: $space-24;
   line-height: 1.25; // =40/32
   letter-spacing: -0.03em;
+  font-weight: $regular-weight;
 
   @media (min-width: $media-xl) {
     font-size: 2rem;

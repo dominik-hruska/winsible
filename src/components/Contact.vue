@@ -16,8 +16,4 @@
     padding: $space-120 0;
   }
 }
-
-h4 {
-  font-weight: $regular-weight;
-}
 </style>
