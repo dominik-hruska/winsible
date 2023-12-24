@@ -1,6 +1,12 @@
 <template>
   <div class="container">
+    <select v-model="$i18n.locale">
+      <option value="en">English</option>
+      <option value="cs">Čeština</option>
+    </select>
     <h1 v-if="story">{{ story.headline }}</h1>
+    <h1>{{ $t("lang") }}</h1>
+
     <h2 v-if="story">{{ story.headline }}</h2>
     <h3 v-if="story">{{ story.headline }}</h3>
     <h6 v-if="story">{{ story.headline }}</h6>
