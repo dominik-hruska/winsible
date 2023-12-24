@@ -1,0 +1,46 @@
+@use "sass:math";
+
+// Colors
+
+$color-black: #202020;
+$color-white: #ffffff;
+$color-blue-grey: #1f222d;
+$color-grey: #b1aca666;
+
+// Typography
+
+$font-size-extra-big: 1.5rem;
+$font-size-big: 1.25rem;
+$font-size-small: 1rem;
+$font-size-extra-small: 0.875rem; // =14/16
+
+$regular-weight: 400;
+$medium-weight: 500;
+$semibold-weight: 600;
+
+// Spacing
+
+$spacer: 1rem;
+
+$space-0: 0;
+$space-4: math.div($spacer, 4);
+$space-8: math.div($spacer, 2);
+$space-16: $spacer;
+$space-24: $spacer * 1.5;
+$space-32: $spacer * 2;
+$space-48: $spacer * 3;
+$space-64: $spacer * 4;
+$space-120: 12vh;
+$space-160: 16vh;
+$space-240: 24vh;
+
+// Breakpoints
+
+$media-sm: 576px;
+$media-md: 768px;
+$media-lg: 992px;
+$media-xl: 1200px;
+$media-xxl: 1400px;
+$media-3xl: 1600px;
+$media-full-hd: 1920px;
+$media-4k: 3840px;

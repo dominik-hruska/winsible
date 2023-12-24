@@ -1,0 +1,66 @@
+// Custom properties
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --media-sm: #{$media-sm};
+  --media-md: #{$media-md};
+  --media-lg: #{$media-lg};
+  --media-xl: #{$media-xl};
+  --media-xxl: #{$media-xxl};
+}
+
+body {
+  margin: 0;
+}
+
+// Colors
+
+$colors: (
+  "black": $color-black,
+  "white": $color-white,
+  "blue-grey": $color-blue-grey,
+  "grey": $color-grey,
+);
+
+@each $name, $color in $colors {
+  .bg-#{$name} {
+    background-color: $color;
+  }
+
+  .color-#{$name} {
+    color: $color;
+  }
+}
+
+// Spacing
+
+$stack-spacings: (
+  4: $space-4,
+  8: $space-8,
+  16: $space-16,
+  24: $space-24,
+  32: $space-32,
+  48: $space-48,
+  64: $space-64,
+  120: $space-120,
+  160: $space-160,
+  240: $space-240,
+);
+
+@each $space, $stack in $stack-spacings {
+  .stack-#{$space} {
+    & > *:not(:last-child) {
+      margin-bottom: $stack;
+    }
+  }
+}
+
+.container {
+  margin-left: $space-24;
+  margin-right: $space-24;
+}

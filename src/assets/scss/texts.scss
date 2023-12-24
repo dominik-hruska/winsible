@@ -1,0 +1,81 @@
+/* Headings */
+
+h1,
+.h1 {
+  font-size: calc(1.625rem + 4.5vw);
+  margin-top: 0;
+  margin-bottom: $space-64;
+  font-weight: normal;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+
+  @media (min-width: $media-xl) {
+    font-size: 5rem;
+  }
+}
+
+h2,
+.h2 {
+  font-size: calc(1.475rem + 2.7vw);
+  margin-top: 0;
+  margin-bottom: $space-48;
+  font-weight: normal;
+  line-height: 1.143; // =64/56
+  font-size-adjust: 0.4;
+  letter-spacing: -0.03em;
+
+  @media (min-width: $media-xl) {
+    font-size: 3.5rem;
+  }
+}
+
+h3,
+.h3 {
+  font-size: calc(1.425rem + 2.1vw);
+  margin-top: 0;
+  margin-bottom: $space-32;
+  line-height: 1.166666667; // =56/48
+  letter-spacing: -0.03em;
+  font-weight: $medium-weight;
+
+  @media (min-width: $media-xl) {
+    font-size: 3rem;
+  }
+}
+
+h4,
+.h4 {
+  font-size: calc(1.325rem + 0.9vw);
+  margin-top: 0;
+  margin-bottom: $space-24;
+  line-height: 1.25; // =40/32
+  letter-spacing: -0.03em;
+
+  @media (min-width: $media-xl) {
+    font-size: 2rem;
+  }
+}
+
+h5,
+.h5 {
+  font-size: calc(1.275rem + 0.3vw);
+  margin-top: 0;
+  margin-bottom: $space-16;
+  line-height: 1.333; // =32/24
+  font-weight: normal;
+  letter-spacing: -0.03em;
+
+  @media (min-width: $media-xl) {
+    font-size: 1.5rem;
+  }
+}
+
+.h6,
+h6 {
+  font-size: $space-16;
+}
+
+p {
+  margin-bottom: $space-16;
+  margin-top: 0;
+}
