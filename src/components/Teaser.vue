@@ -1,32 +1,23 @@
 <template>
-  <div class="container">
-    <select v-model="$i18n.locale">
-      <option value="en">English</option>
-      <option value="cs">Čeština</option>
-    </select>
-    <h1 v-if="story">{{ story.headline }}</h1>
-    <h1>{{ $t("lang") }}</h1>
+  <div class="container-teaser container">
+    <h1>
+      Hi.<br />
+      We are <span class="color-grey">Winsible</span>
+      <p>Push the limits of reality!</p>
+    </h1>
 
-    <h2 v-if="story">{{ story.headline }}</h2>
-    <h3 v-if="story">{{ story.headline }}</h3>
-    <h6 v-if="story">{{ story.headline }}</h6>
+    <img src="../assets/img/icons/star.svg" alt="" />
   </div>
 </template>
 
-<script setup>
-import { ref, onMounted } from "vue";
-import Storyblok from "../services/storyblok";
+<style lang="scss" scoped>
+.container-teaser {
+  padding: $space-64 0;
+}
 
-const story = ref(null);
-
-onMounted(async () => {
-  try {
-    const response = await Storyblok.get("cdn/stories/home", {
-      version: "draft", // or 'published'
-    });
-    story.value = response.data.story.content;
-  } catch (error) {
-    console.error("Error fetching body data:", error);
+br {
+  @media (min-width: $media-lg) {
+    display: none;
   }
-});
-</script>
+}
+</style>

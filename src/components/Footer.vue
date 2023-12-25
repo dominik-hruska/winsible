@@ -45,7 +45,7 @@ const social = ref([
   display: flex;
   flex-direction: column;
   gap: $space-48;
-  padding-top: $space-64;
+  padding: $space-64 0;
 
   @media (min-width: $media-md) {
     flex-direction: row;
@@ -53,7 +53,7 @@ const social = ref([
 
   @media (min-width: $media-xl) {
     gap: $space-64;
-    margin-bottom: $space-120;
+    padding-bottom: $space-120;
   }
 }
 

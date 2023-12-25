@@ -25,6 +25,7 @@ $colors: (
   "white": $color-white,
   "blue-grey": $color-blue-grey,
   "grey": $color-grey,
+  "orange": $color-orange,
 );
 
 @each $name, $color in $colors {

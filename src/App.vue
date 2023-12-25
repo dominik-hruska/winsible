@@ -2,6 +2,8 @@
   <div class="stack-120">
     <Teaser />
 
+    <TeaserStoryblok />
+
     <Skills />
 
     <Quote />
@@ -17,6 +19,7 @@
 <script setup>
 import Quote from "./components/Quote.vue";
 import Footer from "./components/Footer.vue";
+import TeaserStoryblok from "./components/TeaserStoryblok.vue";
 import Teaser from "./components/Teaser.vue";
 import Contact from "./components/Contact.vue";
 import Skills from "./components/Skills.vue";
