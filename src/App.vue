@@ -10,6 +10,8 @@
 
     <Quote />
 
+    <Philosophy />
+
     <div>
       <Contact />
 
@@ -25,4 +27,5 @@ import TeaserStoryblok from "./components/TeaserStoryblok.vue";
 import Teaser from "./components/Teaser.vue";
 import Contact from "./components/Contact.vue";
 import Skills from "./components/Skills.vue";
+import Philosophy from "./components/Philosophy.vue";
 </script>
