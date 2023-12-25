@@ -1,10 +1,12 @@
 <template>
   <div class="stack-120">
-    <Teaser />
-
     <TeaserStoryblok />
 
-    <Skills />
+    <div>
+      <Teaser />
+
+      <Skills />
+    </div>
 
     <Quote />
 
