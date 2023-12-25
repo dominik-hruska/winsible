@@ -10,6 +10,8 @@
 
     <Quote />
 
+    <ProjectsList />
+
     <Philosophy />
 
     <div>
@@ -28,4 +30,5 @@ import Teaser from "./components/Teaser.vue";
 import Contact from "./components/Contact.vue";
 import Skills from "./components/Skills.vue";
 import Philosophy from "./components/Philosophy.vue";
+import ProjectsList from "./components/ProjectsList.vue";
 </script>

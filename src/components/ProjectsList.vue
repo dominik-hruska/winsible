@@ -1,0 +1,117 @@
+<template>
+  <div class="container">
+    <h4>Current projects</h4>
+    <h4 class="color-grey">
+      We've partnered with forward-thinking companies, from innovative startups
+      to Fortune 100 corporations.
+    </h4>
+
+    <div class="images-container">
+      <div
+        v-for="(item, index) in loadedImages"
+        :key="index"
+        class="container-image">
+        <img :src="item.src" class="image" alt="" />
+        <p class="title">{{ item.title }}</p>
+        <p class="description">{{ item.description }}</p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted } from "vue";
+
+const imgsData = [
+  {
+    title: "Lorem ipsun",
+    description: "Lorem ipsunorem ipsunorem",
+  },
+  {
+    title: "Lorem ipsun",
+    description: "Lorem ipsunorem ipsunorem",
+  },
+  {
+    title: "Lorem ipsun",
+    description: "Lorem ipsunorem ipsunorem",
+  },
+  {
+    title: "Lorem ipsun",
+    description: "Lorem ipsunorem ipsunorem",
+  },
+  {
+    title: "Lorem ipsun",
+    description: "Lorem ipsunorem ipsunorem",
+  },
+];
+
+const loadedImages = ref([]);
+
+onMounted(async () => {
+  const imageSrcs = await Promise.all(
+    imgsData.map((_, index) =>
+      import(`@/assets/img/${index}.png`).then((module) => module.default)
+    )
+  );
+
+  loadedImages.value = imgsData.map((item, index) => ({
+    ...item,
+    src: imageSrcs[index],
+  }));
+});
+</script>
+
+<style lang="scss" scoped>
+.images-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-48;
+}
+
+.container-image {
+  flex: 0 0 100%;
+
+  @media (min-width: $media-md) {
+    &:nth-child(1),
+    &:nth-child(2) {
+      flex: 0 0 calc(50% - (#{$space-48} / 2));
+    }
+
+    &:nth-child(n + 3) {
+      flex: 0 0 calc(33.3333% - (#{$space-48} * 2 / 3));
+    }
+  }
+
+  &:first-child .image {
+    @media (min-width: $media-lg) {
+      height: 210px;
+    }
+
+    @media (min-width: $media-xxl) {
+      height: 270px;
+    }
+  }
+}
+
+.image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+
+  @media (min-width: $media-lg) {
+    height: 310px;
+  }
+
+  @media (min-width: $media-xxl) {
+    height: 420px;
+  }
+}
+
+p {
+  margin-bottom: 0;
+}
+
+.title {
+  font-weight: $medium-weight;
+}
+</style>
