@@ -19,15 +19,15 @@
 
       <div class="menu-mobile" @click="toggleNav">
         <transition name="fade" mode="out-in">
-          <p v-if="navIsVisible">{{ $t("nav.close") }}</p>
-          <p v-else>{{ $t("nav.menu") }}</p>
+          <span v-if="navIsVisible">{{ $t("nav.close") }}</span>
+          <span v-else>{{ $t("nav.menu") }}</span>
         </transition>
       </div>
     </div>
 
     <transition name="slide">
       <div class="nav-mobile" v-if="navIsVisible">
-        <div>
+        <div class="items">
           <h2>About,</h2>
           <h2>Project,</h2>
           <h2>Contact,</h2>
@@ -91,6 +91,7 @@ watch(navIsVisible, (newVal) => {
 .menu-mobile {
   display: flex;
   align-items: center;
+  outline: none;
 
   @media (min-width: $media-sm) {
     display: none;
@@ -116,9 +117,13 @@ p {
   padding-top: $space-96;
   background: $color-white;
   height: calc(100vh - $menu-height - $space-96);
-  width: calc(100% - $space-32);
+  width: 100%;
   transition: transform 0.5s ease-in-out;
   z-index: 10;
+
+  .items {
+    margin-bottom: $space-96;
+  }
 
   @media (min-width: $media-sm) {
     display: none;
@@ -139,13 +144,13 @@ p {
 
 .icon-small {
   width: $space-16;
+  margin-right: $space-32;
 }
 
 .nav-bottom {
   display: flex;
   justify-content: space-between;
   position: absolute;
-  bottom: $space-32;
   width: 100%;
 }
 

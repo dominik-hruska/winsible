@@ -1,16 +1,22 @@
 <template>
   <div class="container">
     <h5>We operate on a simple philosophy</h5>
-    <h3>
+    <h2>
       We pick our clients carefully and then
       <span class="color-orange">execute</span>
       things that no one else in the country can.
-    </h3>
+    </h2>
   </div>
 </template>
 
 <style lang="scss" scoped>
-h3 {
+h5 {
+  @media (min-width: $media-xl) {
+    margin-bottom: $space-24;
+  }
+}
+
+h2 {
   @media (min-width: $media-xl) {
     max-width: 60%;
   }

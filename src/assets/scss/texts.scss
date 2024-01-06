@@ -16,16 +16,15 @@ h1,
 
 h2,
 .h2 {
-  font-size: calc(1.475rem + 2.7vw);
+  font-size: calc(1.25rem + 3.4vw);
   margin-top: 0;
   margin-bottom: $space-48;
-  font-weight: normal;
-  line-height: 1.143; // =64/56
-  font-size-adjust: 0.4;
+  font-weight: $medium-weight;
+  line-height: 1.173;
   letter-spacing: -0.03em;
 
   @media (min-width: $media-xl) {
-    font-size: 3.5rem;
+    font-size: $space-64;
   }
 }
 
