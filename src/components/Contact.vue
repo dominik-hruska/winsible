@@ -1,12 +1,36 @@
 <template>
-  <div class="bg-grey">
+  <div class="bg-beige">
     <div class="contact-container container">
-      <h4>Lets start a conversation</h4>
-      <p>Email: <a href="">info@winsible.com</a></p>
-      <p>Phone: <a href="">+420 630 777 777</a></p>
+      <h3 v-for="contact in contacts" :key="contact.id">
+        {{ contact.method
+        }}<template v-if="contact.link"
+          >: <a :href="contact.link">{{ contact.value }}</a></template
+        >
+        <template v-else>{{ contact.value }}</template>
+      </h3>
     </div>
   </div>
 </template>
+
+<script setup>
+import { ref } from "vue";
+
+const contacts = ref([
+  { id: 1, method: "Let's start a conversation" },
+  {
+    id: 2,
+    method: "mailto",
+    value: "info@winsible.com",
+    link: "mailto:info@winsible.com",
+  },
+  {
+    id: 3,
+    method: "call",
+    value: "+420 630 777 777",
+    link: "tel:+420630777777",
+  },
+]);
+</script>
 
 <style lang="scss" scoped>
 .contact-container {

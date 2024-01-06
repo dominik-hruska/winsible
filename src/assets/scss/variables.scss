@@ -2,11 +2,10 @@
 
 // Colors
 
-$color-black: #202020;
+$color-black: #1f222d;
 $color-white: #ffffff;
-$color-blue-grey: #1f222d;
-$color-grey: #b1aca666;
 $color-orange: #ff6b00;
+$color-beige: #b1aca666;
 
 // Typography
 
@@ -31,6 +30,7 @@ $space-24: $spacer * 1.5;
 $space-32: $spacer * 2;
 $space-48: $spacer * 3;
 $space-64: $spacer * 4;
+$space-96: $spacer * 6;
 $space-120: 12vh;
 $space-160: 16vh;
 $space-240: 24vh;
@@ -45,3 +45,7 @@ $media-xxl: 1400px;
 $media-3xl: 1600px;
 $media-full-hd: 1920px;
 $media-4k: 3840px;
+
+// Menu
+
+$menu-height: 3.803rem;

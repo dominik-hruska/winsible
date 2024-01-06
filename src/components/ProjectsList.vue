@@ -1,7 +1,7 @@
 <template>
   <div class="container">
     <h4>Current projects</h4>
-    <h4 class="color-grey">
+    <h4 class="color-beige">
       We've partnered with forward-thinking companies, from innovative startups
       to Fortune 100 corporations.
     </h4>

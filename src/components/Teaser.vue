@@ -2,8 +2,8 @@
   <div class="container-teaser container">
     <div class="wrapper">
       <h1>
-        Hi.<br />
-        We are <span class="color-grey">Winsible</span>
+        {{ $t("nav.hi") }}.<br />
+        We are <span class="color-beige">Winsible</span>
         <p>Push the limits of reality!</p>
       </h1>
 
@@ -12,7 +12,7 @@
 
     <div class="container-title">
       <AtomIcon name="star" class="icon-small color-orange" />
-      <p class="color-grey">Winsible</p>
+      <p class="color-beige">Winsible</p>
     </div>
   </div>
 </template>

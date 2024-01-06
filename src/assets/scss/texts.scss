@@ -31,15 +31,16 @@ h2,
 
 h3,
 .h3 {
-  font-size: calc(1.425rem + 2.1vw);
+  font-size: calc(1.175rem + 1.4vw);
   margin-top: 0;
-  margin-bottom: $space-32;
+  margin-bottom: $space-16;
   line-height: 1.166666667; // =56/48
   letter-spacing: -0.03em;
   font-weight: $medium-weight;
 
   @media (min-width: $media-xl) {
-    font-size: 3rem;
+    font-size: $space-48;
+    margin-bottom: $space-32;
   }
 }
 
@@ -79,4 +80,31 @@ h6 {
 p {
   margin-bottom: $space-16;
   margin-top: 0;
+}
+
+a {
+  text-decoration: none;
+  color: currentColor;
+  position: relative;
+  cursor: pointer;
+
+  &:before {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    will-change: transform;
+    transform: scaleX(0) translateZ(0);
+    transform-origin: 100% 0;
+    transition: transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  &:hover:before {
+    transform: scaleX(1) translateZ(0);
+    transform-origin: 0% 0;
+  }
 }

@@ -4,6 +4,7 @@
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color: $color-black;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
@@ -23,8 +24,7 @@ body {
 $colors: (
   "black": $color-black,
   "white": $color-white,
-  "blue-grey": $color-blue-grey,
-  "grey": $color-grey,
+  "beige": $color-beige,
   "orange": $color-orange,
 );
 
@@ -69,4 +69,11 @@ $stack-spacings: (
     margin-left: $space-24;
     margin-right: $space-24;
   }
+}
+
+.no-scroll {
+  overflow: auto;
+  height: 100%;
+  width: 100%;
+  position: fixed;
 }

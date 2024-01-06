@@ -7,7 +7,7 @@ import svgLoader from "vite-svg-loader";
 export default defineConfig({
   plugins: [vue(), svgLoader()],
   server: {
-    port: 3000,
+    port: 5001,
   },
   resolve: {
     alias: {

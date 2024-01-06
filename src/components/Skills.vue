@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-blue-grey">
+  <div class="bg-black">
     <div class="skills-container container">
       <div class="titles color-white">
         <p>Full - service agency</p>
