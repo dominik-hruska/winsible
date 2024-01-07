@@ -15,7 +15,6 @@
         <AtomIcon name="star" class="icon-small color-orange" />
       </div>
 
-      <!-- <p class="color-beige">Winsible</p> -->
       <transition name="fade" mode="out-in">
         <p class="color-beige" :key="currentWord">{{ currentWord }}</p>
       </transition>
