@@ -29,7 +29,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
@@ -42,7 +42,7 @@ const handleClick = (to) => {
   props.scrollToSection(to);
 };
 
-const nav = ref([
+const nav = computed(() => [
   { text: t("nav.about"), to: "about" },
   { text: t("nav.projects"), to: "projects" },
   { text: t("nav.contact"), to: "contact" },

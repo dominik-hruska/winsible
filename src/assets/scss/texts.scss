@@ -74,6 +74,9 @@ h5,
 .h6,
 h6 {
   font-size: $space-16;
+  margin-top: 0;
+  margin-bottom: 0;
+  font-weight: $semibold-weight;
 }
 
 p {

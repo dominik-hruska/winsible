@@ -8,47 +8,59 @@
       </div>
 
       <div class="menu-desktop">
-        <p>About,</p>
-        <p>Project,</p>
-        <p>Contact,</p>
-        <select v-model="$i18n.locale">
-          <option value="cs">{{ $t("nav.langCodeCzech") }}</option>
-          <option value="en">{{ $t("nav.langCodeEnglish") }}</option>
-        </select>
+        <div v-for="item in nav" :key="item.text" class="items-desktop">
+          <a @click="handleClick(item.to)"
+            ><h6>{{ item.text }},</h6></a
+          >
+        </div>
+
+        <AtomLangSwitcher />
       </div>
 
       <div class="menu-mobile" @click="toggleNav">
         <transition name="fade" mode="out-in">
-          <span v-if="navIsVisible">{{ $t("nav.close") }}</span>
-          <span v-else>{{ $t("nav.menu") }}</span>
+          <h5 v-if="navIsVisible">{{ $t("nav.close") }}</h5>
+          <h5 v-else>{{ $t("nav.menu") }}</h5>
         </transition>
       </div>
+
+      <transition name="slide">
+        <div class="nav-mobile" v-if="navIsVisible">
+          <div class="items">
+            <div v-for="item in nav" :key="item.text">
+              <a @click="handleClick(item.to)"
+                ><h2>{{ item.text }},</h2></a
+              >
+            </div>
+          </div>
+
+          <div class="nav-bottom">
+            <AtomLangSwitcher />
+
+            <AtomIcon name="star" class="icon-small color-orange" />
+          </div>
+        </div>
+      </transition>
     </div>
-
-    <transition name="slide">
-      <div class="nav-mobile" v-if="navIsVisible">
-        <div class="items">
-          <h2>About,</h2>
-          <h2>Project,</h2>
-          <h2>Contact,</h2>
-        </div>
-
-        <div class="nav-bottom">
-          <select v-model="$i18n.locale">
-            <option value="cs">{{ $t("nav.langCodeCzech") }}</option>
-            <option value="en">{{ $t("nav.langCodeEnglish") }}</option>
-          </select>
-
-          <AtomIcon name="star" class="icon-small color-orange" />
-        </div>
-      </div>
-    </transition>
   </div>
 </template>
 
 <script setup>
 import AtomIcon from "./atoms/AtomIcon.vue";
-import { ref, watch } from "vue";
+import AtomLangSwitcher from "./atoms/AtomLangSwitcher.vue";
+import { ref, computed } from "vue";
+import { useI18n } from "vue-i18n";
+
+const { t } = useI18n();
+
+const props = defineProps({
+  scrollToSection: Function,
+});
+
+const handleClick = (to) => {
+  props.scrollToSection(to);
+  navIsVisible.value = false;
+};
 
 const navIsVisible = ref(false);
 
@@ -56,18 +68,16 @@ const toggleNav = () => {
   navIsVisible.value = !navIsVisible.value;
 };
 
-watch(navIsVisible, (newVal) => {
-  if (newVal) {
-    document.body.classList.add("no-scroll");
-  } else {
-    document.body.classList.remove("no-scroll");
-  }
-});
+const nav = computed(() => [
+  { text: t("nav.about"), to: "about" },
+  { text: t("nav.projects"), to: "projects" },
+  { text: t("nav.contact"), to: "contact" },
+]);
 </script>
 
 <style lang="scss" scoped>
 .container {
-  padding-top: $space-32;
+  margin-top: $space-32;
 }
 
 .wrapper {
@@ -83,7 +93,7 @@ watch(navIsVisible, (newVal) => {
     align-items: center;
   }
 
-  p {
+  .items-desktop {
     margin-right: $space-24;
   }
 }
@@ -92,6 +102,11 @@ watch(navIsVisible, (newVal) => {
   display: flex;
   align-items: center;
   outline: none;
+  z-index: 2;
+
+  h4 {
+    margin-bottom: 0;
+  }
 
   @media (min-width: $media-sm) {
     display: none;
@@ -101,6 +116,7 @@ watch(navIsVisible, (newVal) => {
 .logo {
   display: flex;
   align-items: center;
+  z-index: 2;
 
   .icon {
     margin-right: $space-16;
@@ -114,15 +130,20 @@ p {
 
 .nav-mobile {
   position: fixed;
-  padding-top: $space-96;
+  top: 0;
+  padding-top: $space-64 * 2.5;
   background: $color-white;
-  height: calc(100vh - $menu-height - $space-96);
+  height: 100%;
   width: 100%;
   transition: transform 0.5s ease-in-out;
-  z-index: 10;
+  z-index: 1;
 
   .items {
-    margin-bottom: $space-96;
+    margin-bottom: $space-64 * 3;
+
+    h2 {
+      margin-bottom: $space-16;
+    }
   }
 
   @media (min-width: $media-sm) {

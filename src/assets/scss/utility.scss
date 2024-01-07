@@ -70,10 +70,3 @@ $stack-spacings: (
     margin-right: $space-24;
   }
 }
-
-.no-scroll {
-  overflow: auto;
-  height: 100%;
-  width: 100%;
-  position: fixed;
-}

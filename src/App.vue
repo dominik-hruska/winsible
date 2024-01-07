@@ -1,7 +1,7 @@
 <template>
   <div class="stack-120">
     <!-- <TeaserStoryblok /> -->
-    <Header />
+    <Header :scroll-to-section="scrollToSection" />
 
     <div>
       <Teaser />
