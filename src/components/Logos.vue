@@ -5,7 +5,7 @@
         v-for="(item, index) in loadedImages"
         :key="index"
         class="item-container">
-        <img :src="item.src" alt="" />
+        <img :src="item.src" class="img" alt="" />
       </div>
     </div>
   </div>
@@ -54,5 +54,9 @@ onMounted(async () => {
   display: flex;
   justify-content: center;
   padding: $space-32;
+
+  .img {
+    height: fit-content;
+  }
 }
 </style>
