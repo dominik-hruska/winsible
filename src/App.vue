@@ -15,6 +15,8 @@
 
     <Philosophy />
 
+    <Logos />
+
     <div>
       <Contact ref="contactRef" />
 
@@ -33,6 +35,7 @@ import Skills from "./components/Skills.vue";
 import Philosophy from "./components/Philosophy.vue";
 import ProjectsList from "./components/ProjectsList.vue";
 import Header from "./components/Header.vue";
+import Logos from "./components/Logos.vue";
 import { ref } from "vue";
 
 const aboutRef = ref(null);
