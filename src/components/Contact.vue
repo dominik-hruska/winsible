@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-beige">
+  <div class="bg-beige-40">
     <div class="contact-container container">
       <h3 v-for="contact in contacts" :key="contact.id">
         {{ contact.method
@@ -38,6 +38,10 @@ const contacts = ref([
 
   @media (min-width: $media-xl) {
     padding: $space-120 0;
+  }
+
+  @media (min-width: $media-xxl) {
+    padding: $space-160 0;
   }
 }
 </style>

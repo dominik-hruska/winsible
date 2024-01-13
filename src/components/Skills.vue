@@ -59,8 +59,16 @@ const items = ref([
     border-bottom: 1px solid #b9b1ac;
   }
 
+  @media (min-width: $media-lg) {
+    margin-bottom: $space-24;
+  }
+
   h4 {
     margin-bottom: $space-16;
+
+    @media (min-width: $media-lg) {
+      margin-bottom: $space-24;
+    }
   }
 }
 </style>

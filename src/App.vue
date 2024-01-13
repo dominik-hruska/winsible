@@ -1,26 +1,28 @@
 <template>
-  <div class="stack-120">
-    <!-- <TeaserStoryblok /> -->
+  <div>
     <Header :scroll-to-section="scrollToSection" />
+    <!-- <TeaserStoryblok /> -->
 
-    <div>
-      <Teaser />
+    <div class="padding-top stack">
+      <div>
+        <Teaser />
 
-      <Skills ref="aboutRef" />
-    </div>
+        <Skills ref="aboutRef" />
+      </div>
 
-    <Quote />
+      <Quote />
 
-    <ProjectsList ref="projectsListRef" />
+      <ProjectsList class="project-list" ref="projectsListRef" />
 
-    <Philosophy />
+      <Philosophy />
 
-    <Logos />
+      <Logos />
 
-    <div>
-      <Contact ref="contactRef" />
+      <div>
+        <Contact ref="contactRef" />
 
-      <Footer :scroll-to-section="scrollToSection" />
+        <Footer :scroll-to-section="scrollToSection" />
+      </div>
     </div>
   </div>
 </template>
@@ -56,3 +58,13 @@ const scrollToSection = (sectionName) => {
   }
 };
 </script>
+
+<style lang="scss" scoped>
+.padding-top {
+  padding-top: $space-120;
+
+  @media (min-width: $media-lg) {
+    padding-top: $space-240;
+  }
+}
+</style>

@@ -1,54 +1,52 @@
 <template>
-  <div class="container">
-    <div class="wrapper">
-      <div class="logo">
-        <AtomIcon name="logo" class="icon color-orange" width="22" />
+  <div class="wrapper" :class="{ 'hide-navbar': !navIsVisibleScroll }">
+    <div class="logo">
+      <AtomIcon name="logo" class="icon color-orange" width="22" />
 
-        <h5>winsible</h5>
+      <h5>winsible</h5>
+    </div>
+
+    <div class="menu-desktop">
+      <div v-for="item in nav" :key="item.text" class="items-desktop">
+        <a @click="handleClick(item.to)"
+          ><h6>{{ item.text }},</h6></a
+        >
       </div>
 
-      <div class="menu-desktop">
-        <div v-for="item in nav" :key="item.text" class="items-desktop">
-          <a @click="handleClick(item.to)"
-            ><h6>{{ item.text }},</h6></a
-          >
-        </div>
+      <AtomLangSwitcher is-desktop />
+    </div>
 
-        <AtomLangSwitcher />
-      </div>
-
-      <div class="menu-mobile" @click="toggleNav">
-        <transition name="fade" mode="out-in">
-          <h5 v-if="navIsVisible">{{ $t("nav.close") }}</h5>
-          <h5 v-else>{{ $t("nav.menu") }}</h5>
-        </transition>
-      </div>
-
-      <transition name="slide">
-        <div class="nav-mobile" v-if="navIsVisible">
-          <div class="items">
-            <div v-for="item in nav" :key="item.text">
-              <a @click="handleClick(item.to)"
-                ><h2>{{ item.text }},</h2></a
-              >
-            </div>
-          </div>
-
-          <div class="nav-bottom">
-            <AtomLangSwitcher />
-
-            <AtomIcon name="star" class="icon-small color-orange" />
-          </div>
-        </div>
+    <div class="menu-mobile" @click="toggleNav">
+      <transition name="fade" mode="out-in">
+        <h5 v-if="navIsVisible">{{ $t("nav.close") }}</h5>
+        <h5 v-else>{{ $t("nav.menu") }}</h5>
       </transition>
     </div>
+
+    <transition name="slide">
+      <div class="nav-mobile" v-if="navIsVisible">
+        <div class="items">
+          <div v-for="item in nav" :key="item.text">
+            <a @click="handleClickMobile(item.to)"
+              ><h2>{{ item.text }},</h2></a
+            >
+          </div>
+        </div>
+
+        <div class="nav-bottom">
+          <AtomLangSwitcher @close-nav="navIsVisible = false" />
+
+          <AtomIcon name="star" class="icon-small color-orange" />
+        </div>
+      </div>
+    </transition>
   </div>
 </template>
 
 <script setup>
 import AtomIcon from "./atoms/AtomIcon.vue";
 import AtomLangSwitcher from "./atoms/AtomLangSwitcher.vue";
-import { ref, computed } from "vue";
+import { ref, computed, onMounted, onUnmounted, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 const { t } = useI18n();
@@ -58,8 +56,16 @@ const props = defineProps({
 });
 
 const handleClick = (to) => {
-  props.scrollToSection(to);
   navIsVisible.value = false;
+  props.scrollToSection(to);
+};
+
+const handleClickMobile = (to) => {
+  navIsVisible.value = false;
+
+  setTimeout(() => {
+    props.scrollToSection(to);
+  }, 500);
 };
 
 const navIsVisible = ref(false);
@@ -73,16 +79,65 @@ const nav = computed(() => [
   { text: t("nav.projects"), to: "projects" },
   { text: t("nav.contact"), to: "contact" },
 ]);
+
+const toggleBodyScroll = (isNavVisible) => {
+  if (isNavVisible) {
+    document.body.style.overflow = "hidden";
+  } else {
+    document.body.style.overflow = "";
+  }
+};
+
+watch(navIsVisible, (newValue) => {
+  toggleBodyScroll(newValue);
+});
+
+const lastScrollPosition = ref(0);
+const navIsVisibleScroll = ref(true);
+
+const handleScroll = () => {
+  const currentScrollPosition =
+    window.scrollY || document.documentElement.scrollTop;
+
+  if (currentScrollPosition >= 250) {
+    if (currentScrollPosition > lastScrollPosition.value) {
+      navIsVisibleScroll.value = false;
+    } else {
+      navIsVisibleScroll.value = true;
+    }
+
+    lastScrollPosition.value = currentScrollPosition;
+  }
+};
+
+onMounted(() => {
+  window.addEventListener("scroll", handleScroll);
+});
+
+onUnmounted(() => {
+  window.removeEventListener("scroll", handleScroll);
+  document.body.style.overflow = "";
+});
 </script>
 
 <style lang="scss" scoped>
-.container {
-  margin-top: $space-32;
-}
-
 .wrapper {
+  position: fixed;
+  width: 100%;
   display: flex;
   justify-content: space-between;
+  background: $color-white;
+  z-index: 10;
+  padding: $space-16;
+  transition: ease transform 0.3s;
+
+  @media (min-width: $media-lg) {
+    padding: $space-24;
+  }
+
+  &.hide-navbar {
+    transform: translateY(-100%);
+  }
 }
 
 .menu-desktop {

@@ -11,8 +11,13 @@
     </div>
 
     <div class="container-title">
-      <div class="icon-container">
-        <AtomIcon name="star" class="icon-small color-orange" />
+      <div class="icon-container color-orange">
+        <AtomIcon
+          v-for="(icon, index) in icons"
+          :key="index"
+          :name="icon.name"
+          class="icon-small"
+          :class="`icon-${index}`" />
       </div>
 
       <transition name="fade" mode="out-in">
@@ -26,6 +31,8 @@
 import { ref, onMounted, onUnmounted, nextTick } from "vue";
 import AtomIcon from "./atoms/AtomIcon.vue";
 
+const icons = [{ name: "star" }, { name: "star" }, { name: "star" }];
+
 const words = [
   "Winsible",
   "Fast",
@@ -34,6 +41,7 @@ const words = [
   "Dynamic",
   "Reliable",
 ];
+
 const currentWord = ref(words[0]);
 let wordIndex = 0;
 
@@ -76,7 +84,7 @@ p {
 
   @media (min-width: $media-xl) {
     flex-direction: row;
-    justify-content: space-between;
+    gap: $space-240;
     margin-bottom: $space-240;
   }
 }
@@ -88,6 +96,8 @@ p {
 
   @media (min-width: $media-xl) {
     width: $space-160;
+    align-self: flex-start;
+    transform: translateY(-$space-96);
   }
 }
 
@@ -105,13 +115,32 @@ p {
   }
 }
 
-.icon-small {
-  width: $space-16;
-  animation: floatAnimation 5s ease-in-out infinite;
-}
-
 .icon-container {
-  margin-right: $space-8;
+  position: relative;
+  margin-right: $space-32;
+
+  .icon-small {
+    width: $space-16;
+    position: absolute;
+    animation: floatAnimation 3s ease-in-out infinite;
+  }
+
+  .icon-0 {
+    animation-delay: 0s;
+    z-index: 3;
+  }
+
+  .icon-1 {
+    animation-delay: 0.3s;
+    opacity: 0.6;
+    z-index: 2;
+  }
+
+  .icon-2 {
+    animation-delay: 0.6s;
+    opacity: 0.2;
+    z-index: 1;
+  }
 }
 
 .fade-enter-active {

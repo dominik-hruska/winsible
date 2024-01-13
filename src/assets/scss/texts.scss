@@ -20,17 +20,18 @@ h2,
   margin-top: 0;
   margin-bottom: $space-48;
   font-weight: $medium-weight;
-  line-height: 1.173;
+  line-height: calc(1.2em + 0.5vw);
   letter-spacing: -0.03em;
 
   @media (min-width: $media-xl) {
     font-size: $space-64;
+    line-height: 1.43;
   }
 }
 
 h3,
 .h3 {
-  font-size: calc(1.175rem + 1.4vw);
+  font-size: calc($space-24 + (40 / 704 * 100vw) - (40 / 704 * 320px));
   margin-top: 0;
   margin-bottom: $space-16;
   line-height: 1.166666667; // =56/48
@@ -38,7 +39,7 @@ h3,
   font-weight: $medium-weight;
 
   @media (min-width: $media-xl) {
-    font-size: $space-48;
+    font-size: $space-64;
     margin-bottom: $space-32;
   }
 }

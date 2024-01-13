@@ -19,12 +19,17 @@ body {
   margin: 0;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 // Colors
 
 $colors: (
   "black": $color-black,
   "white": $color-white,
   "beige": $color-beige,
+  "beige-40": $color-baige-40,
   "orange": $color-orange,
 );
 
@@ -53,10 +58,12 @@ $stack-spacings: (
   240: $space-240,
 );
 
-@each $space, $stack in $stack-spacings {
-  .stack-#{$space} {
-    & > *:not(:last-child) {
-      margin-bottom: $stack;
+.stack {
+  & > *:not(:last-child) {
+    margin-bottom: $space-120;
+
+    @media (min-width: $media-full-hd) {
+      margin-bottom: $space-160;
     }
   }
 }

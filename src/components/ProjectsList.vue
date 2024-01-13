@@ -1,10 +1,12 @@
 <template>
-  <div class="container">
-    <h4>Current projects</h4>
-    <h4 class="color-beige">
-      We've partnered with forward-thinking companies, from innovative startups
-      to Fortune 100 corporations.
-    </h4>
+  <div class="wrapper container">
+    <div class="text-container">
+      <h4>Current projects</h4>
+      <h4 class="color-beige">
+        We've partnered with forward-thinking companies, from innovative
+        startups to Fortune 100 corporations.
+      </h4>
+    </div>
 
     <div class="images-container">
       <div
@@ -62,10 +64,22 @@ onMounted(async () => {
 </script>
 
 <style lang="scss" scoped>
+.wrapper {
+  padding: $space-64 0;
+
+  @media (min-width: $media-lg) {
+    padding: $space-96 0;
+  }
+}
+
 .images-container {
   display: flex;
   flex-wrap: wrap;
   gap: $space-48;
+}
+
+.text-container {
+  margin-bottom: $space-64;
 }
 
 .container-image {
@@ -97,6 +111,7 @@ onMounted(async () => {
   width: 100%;
   height: 210px;
   object-fit: cover;
+  padding-bottom: $space-16;
 
   @media (min-width: $media-lg) {
     height: 310px;
@@ -112,6 +127,7 @@ p {
 }
 
 .title {
-  font-weight: $medium-weight;
+  font-weight: $semibold-weight;
+  padding-bottom: $space-4;
 }
 </style>
