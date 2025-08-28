@@ -159,10 +159,6 @@ onUnmounted(() => {
   outline: none;
   z-index: 2;
 
-  h4 {
-    margin-bottom: 0;
-  }
-
   @media (min-width: $media-sm) {
     display: none;
   }

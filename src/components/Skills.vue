@@ -6,8 +6,8 @@
         <p>Prague / Brno</p>
       </div>
 
-      <div v-for="item in items" :key="item" class="items color-white">
-        <h4>{{ item.title }}</h4>
+      <div v-for="item in items" :key="item" class="items color-beige">
+        <h3>{{ item.title }}</h3>
       </div>
     </div>
   </div>
@@ -63,7 +63,7 @@ const items = ref([
     margin-bottom: $space-24;
   }
 
-  h4 {
+  h3 {
     margin-bottom: $space-16;
 
     @media (min-width: $media-lg) {

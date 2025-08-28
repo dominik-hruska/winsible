@@ -1,11 +1,11 @@
 <template>
   <div class="wrapper container">
     <div class="text-container">
-      <h4>Current projects</h4>
-      <h4 class="color-beige">
+      <h3>Current projects</h3>
+      <h3 class="color-beige">
         We've partnered with forward-thinking companies, from innovative
         startups to Fortune 100 corporations.
-      </h4>
+      </h3>
     </div>
 
     <div class="images-container">
