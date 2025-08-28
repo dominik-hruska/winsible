@@ -1,0 +1,10 @@
+{
+  "winsible": "winsible",
+  "languages": {
+    "english": "English",
+    "czech": "Čeština"
+  },
+  "altTexts": {
+    "partnerLogo": "Partner logo"
+  }
+}

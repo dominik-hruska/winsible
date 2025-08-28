@@ -3,7 +3,7 @@
     <div class="logo">
       <AtomIcon name="logo" class="icon color-orange" width="22" />
 
-      <h5>winsible</h5>
+      <h5>{{ $t("common.winsible") }}</h5>
     </div>
 
     <div class="menu-desktop">

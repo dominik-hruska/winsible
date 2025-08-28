@@ -10,8 +10,8 @@ const messages = {
 
 const i18n = createI18n({
   legacy: false,
-  locale: "cs", // Set the initial locale
-  fallbackLocale: "cs", // Set the fallback locale
+  locale: "en", // Set the initial locale
+  fallbackLocale: "en", // Set the fallback locale
   messages,
 });
 

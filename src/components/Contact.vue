@@ -13,19 +13,22 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
 
-const contacts = ref([
-  { id: 1, method: "Let's start a conversation" },
+const { t } = useI18n();
+
+const contacts = computed(() => [
+  { id: 1, method: t("contact.startConversation") },
   {
     id: 2,
-    method: "mailto",
+    method: t("contact.methods.mailto"),
     value: "info@winsible.com",
     link: "mailto:info@winsible.com",
   },
   {
     id: 3,
-    method: "call",
+    method: t("contact.methods.call"),
     value: "+420 630 777 777",
     link: "tel:+420630777777",
   },

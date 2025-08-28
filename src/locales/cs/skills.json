@@ -1,0 +1,13 @@
+{
+  "title": "Full-servisová agentura",
+  "location": "Praha / Brno",
+  "services": {
+    "communications": "Komunikace",
+    "crossSell": "Křížový prodej a navyšování",
+    "customerExperience": "Zákaznická zkušenost",
+    "litigation": "Krizová komunikace",
+    "investigation": "Analytika a výzkum",
+    "foundations": "Nadace a filantropie",
+    "andMore": "...a vše ostatní"
+  }
+}

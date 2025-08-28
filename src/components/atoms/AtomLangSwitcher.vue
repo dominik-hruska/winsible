@@ -29,7 +29,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, defineProps, defineEmits } from "vue";
+import { ref, onMounted, onUnmounted, defineProps, defineEmits, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 const props = defineProps({
@@ -41,8 +41,13 @@ const props = defineProps({
 
 const { locale } = useI18n();
 
-const selectedLanguage = ref("cs");
+const selectedLanguage = ref(locale.value);
 const dropdownOpen = ref(false);
+
+// Keep selectedLanguage in sync with locale changes
+watch(locale, (newLocale) => {
+  selectedLanguage.value = newLocale;
+});
 
 const toggleDropdown = () => {
   dropdownOpen.value = !dropdownOpen.value;

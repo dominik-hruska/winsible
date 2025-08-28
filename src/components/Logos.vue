@@ -5,7 +5,7 @@
         v-for="(item, index) in loadedImages"
         :key="index"
         class="item-container">
-        <img :src="item.src" class="img" alt="" />
+        <img :src="item.src" class="img" :alt="$t('common.altTexts.partnerLogo')" />
       </div>
     </div>
   </div>

@@ -1,10 +1,9 @@
 <template>
   <div class="wrapper container">
     <div class="text-container">
-      <h3>Current projects</h3>
+      <h3>{{ $t("projects.title") }}</h3>
       <h3 class="color-beige">
-        We've partnered with forward-thinking companies, from innovative
-        startups to Fortune 100 corporations.
+        {{ $t("projects.description") }}
       </h3>
     </div>
 
@@ -22,41 +21,44 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
+import { useI18n } from "vue-i18n";
 
-const imgsData = [
+const { t } = useI18n();
+
+const imgsData = computed(() => [
   {
-    title: "Lorem ipsun",
-    description: "Lorem ipsunorem ipsunorem",
+    title: t("projects.placeholderTitle"),
+    description: t("projects.placeholderDescription"),
   },
   {
-    title: "Lorem ipsun",
-    description: "Lorem ipsunorem ipsunorem",
+    title: t("projects.placeholderTitle"),
+    description: t("projects.placeholderDescription"),
   },
   {
-    title: "Lorem ipsun",
-    description: "Lorem ipsunorem ipsunorem",
+    title: t("projects.placeholderTitle"),
+    description: t("projects.placeholderDescription"),
   },
   {
-    title: "Lorem ipsun",
-    description: "Lorem ipsunorem ipsunorem",
+    title: t("projects.placeholderTitle"),
+    description: t("projects.placeholderDescription"),
   },
   {
-    title: "Lorem ipsun",
-    description: "Lorem ipsunorem ipsunorem",
+    title: t("projects.placeholderTitle"),
+    description: t("projects.placeholderDescription"),
   },
-];
+]);
 
 const loadedImages = ref([]);
 
 onMounted(async () => {
   const imageSrcs = await Promise.all(
-    imgsData.map((_, index) =>
+    imgsData.value.map((_, index) =>
       import(`@/assets/img/${index}.png`).then((module) => module.default)
     )
   );
 
-  loadedImages.value = imgsData.map((item, index) => ({
+  loadedImages.value = imgsData.value.map((item, index) => ({
     ...item,
     src: imageSrcs[index],
   }));

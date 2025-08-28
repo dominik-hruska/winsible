@@ -1,10 +1,10 @@
 <template>
   <div class="container">
-    <h5>We operate on a simple philosophy</h5>
+    <h5>{{ $t("philosophy.subtitle") }}</h5>
     <h2>
-      We pick our clients carefully and then
-      <span class="color-orange">execute</span>
-      things that no one else in the country can.
+      {{ $t("philosophy.text1") }}
+      <span class="color-orange">{{ $t("philosophy.execute") }}</span>
+      {{ $t("philosophy.text2") }}
     </h2>
   </div>
 </template>

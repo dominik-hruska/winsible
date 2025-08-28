@@ -2,8 +2,8 @@
   <div class="bg-black">
     <div class="skills-container container">
       <div class="titles color-white">
-        <p>Full - service agency</p>
-        <p>Prague / Brno</p>
+        <p>{{ $t("skills.title") }}</p>
+        <p>{{ $t("skills.location") }}</p>
       </div>
 
       <div
@@ -19,16 +19,19 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue'
+import { ref, onMounted, onBeforeUnmount, nextTick, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-const items = ref([
-  { title: 'communications' },
-  { title: 'cross-sell, Up-sell' },
-  { title: 'customer Experience' },
-  { title: 'litigation' },
-  { title: 'investigation' },
-  { title: 'foundations & Philanthropy' },
-  { title: '...and anything else' },
+const { t } = useI18n()
+
+const items = computed(() => [
+  { title: t('skills.services.communications') },
+  { title: t('skills.services.crossSell') },
+  { title: t('skills.services.customerExperience') },
+  { title: t('skills.services.litigation') },
+  { title: t('skills.services.investigation') },
+  { title: t('skills.services.foundations') },
+  { title: t('skills.services.andMore') },
 ])
 
 const activeIndex = ref(0)

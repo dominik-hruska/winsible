@@ -1,0 +1,7 @@
+{
+  "startConversation": "Pojďme spolu mluvit",
+  "methods": {
+    "mailto": "napište nám",
+    "call": "zavolejte"
+  }
+}

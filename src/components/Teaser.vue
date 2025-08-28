@@ -3,8 +3,8 @@
     <div class="wrapper">
       <h1>
         {{ $t("nav.hi") }}.<br />
-        We are <span class="color-beige">Winsible</span>
-        <p>Push the limits of reality!</p>
+        {{ $t("teaser.weAre") }} <span class="color-beige">{{ $t("common.winsible") }}</span>
+        <p>{{ $t("teaser.tagline") }}</p>
       </h1>
 
       <div class="star-orbit" aria-hidden="true">
@@ -36,7 +36,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from "vue";
+import { ref, onMounted, onUnmounted, nextTick, computed, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import AtomIcon from "./atoms/AtomIcon.vue";
 
 const icons = [{ name: "star" }, { name: "star" }, { name: "star" }];
@@ -56,21 +57,30 @@ function sparkStyle(i) {
   };
 }
 
-const words = [
-  "Winsible",
-  "Fast",
-  "Gorgeous",
-  "Innovative",
-  "Dynamic",
-  "Reliable",
-];
-const currentWord = ref(words[0]);
+const { t, locale } = useI18n();
+
+const words = computed(() => [
+  t("teaser.rotatingWords.winsible"),
+  t("teaser.rotatingWords.fast"),
+  t("teaser.rotatingWords.gorgeous"),
+  t("teaser.rotatingWords.innovative"),
+  t("teaser.rotatingWords.dynamic"),
+  t("teaser.rotatingWords.reliable"),
+]);
+
 let wordIndex = 0;
+const currentWord = ref(words.value[0]);
 
 function changeWord() {
-  wordIndex = (wordIndex + 1) % words.length;
-  currentWord.value = words[wordIndex];
+  wordIndex = (wordIndex + 1) % words.value.length;
+  currentWord.value = words.value[wordIndex];
 }
+
+// Reset word rotation when language changes
+watch(locale, () => {
+  wordIndex = 0;
+  currentWord.value = words.value[0];
+});
 
 let intervalId = null;
 onMounted(() => {

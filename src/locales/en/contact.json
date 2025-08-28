@@ -1,0 +1,7 @@
+{
+  "startConversation": "Let's start a conversation",
+  "methods": {
+    "mailto": "mailto",
+    "call": "call"
+  }
+}

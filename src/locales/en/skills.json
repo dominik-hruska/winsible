@@ -1,0 +1,13 @@
+{
+  "title": "Full-service agency",
+  "location": "Prague / Brno",
+  "services": {
+    "communications": "Communications",
+    "crossSell": "Cross-sell & Up-sell strategies",
+    "customerExperience": "Customer Experience",
+    "litigation": "Crisis Communications",
+    "investigation": "Research & Analytics",
+    "foundations": "Foundations & Philanthropy",
+    "andMore": "...and anything else"
+  }
+}
