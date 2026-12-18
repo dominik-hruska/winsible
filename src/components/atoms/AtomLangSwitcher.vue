@@ -9,30 +9,31 @@
     </h6>
 
     <div v-if="dropdownOpen" class="dropdown-menu">
-      <h6 @click="selectLanguage('cs')" v-if="selectedLanguage !== 'cs'">
+      <h6 @click.stop="selectLanguage('cs', $event)" v-if="selectedLanguage !== 'cs'">
         {{ $t("nav.langCodeCzech") }}
       </h6>
-      <h6 @click="selectLanguage('en')" v-if="selectedLanguage !== 'en'">
+      <h6 @click.stop="selectLanguage('en', $event)" v-if="selectedLanguage !== 'en'">
         {{ $t("nav.langCodeEnglish") }}
       </h6>
     </div>
   </div>
 
   <div class="is-mobile" v-else>
-    <h6 @click="selectLanguage('cs')">
+    <h6 @click="selectLanguage('cs', $event)" :class="{ active: selectedLanguage === 'cs' }">
       {{ $t("nav.langCodeCzech") }}
     </h6>
-    <h6 @click="selectLanguage('en')">
+    <h6 @click="selectLanguage('en', $event)" :class="{ active: selectedLanguage === 'en' }">
       {{ $t("nav.langCodeEnglish") }}
     </h6>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, defineProps, defineEmits, watch } from "vue";
+import { ref, onMounted, onUnmounted, watch } from "vue";
 import { useI18n } from "vue-i18n";
+import { switchLocale } from "@/motion/localeSwitch";
 
-const props = defineProps({
+defineProps({
   isDesktop: {
     type: Boolean,
     default: false,
@@ -47,6 +48,7 @@ const dropdownOpen = ref(false);
 // Keep selectedLanguage in sync with locale changes
 watch(locale, (newLocale) => {
   selectedLanguage.value = newLocale;
+  document.documentElement.lang = newLocale;
 });
 
 const toggleDropdown = () => {
@@ -55,11 +57,10 @@ const toggleDropdown = () => {
 
 const emit = defineEmits(["close-nav"]);
 
-const selectLanguage = (lang) => {
-  selectedLanguage.value = lang;
-  locale.value = lang;
+const selectLanguage = (lang, event) => {
   dropdownOpen.value = false;
   emit("close-nav");
+  switchLocale(locale, lang, event ? { x: event.clientX, y: event.clientY } : null);
 };
 
 const closeDropdown = (event) => {
@@ -76,7 +77,7 @@ const handleScroll = () => {
 
 onMounted(() => {
   document.addEventListener("click", closeDropdown);
-  window.addEventListener("scroll", handleScroll);
+  window.addEventListener("scroll", handleScroll, { passive: true });
 });
 
 onUnmounted(() => {
@@ -100,10 +101,12 @@ onUnmounted(() => {
 }
 
 h6 {
-  color: $color-beige;
+  color: var(--muted);
+  transition: color 0.3s;
 
-  &:hover {
-    color: $color-beige-hover;
+  &:hover,
+  &.active {
+    color: var(--fg);
   }
 }
 

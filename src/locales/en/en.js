@@ -7,6 +7,7 @@ import skills from "./skills.json";
 import teaser from "./teaser.json";
 import contact from "./contact.json";
 import common from "./common.json";
+import logos from "./logos.json";
 
 export default {
   nav,
@@ -18,4 +19,5 @@ export default {
   teaser,
   contact,
   common,
+  logos,
 };

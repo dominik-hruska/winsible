@@ -2,5 +2,6 @@
   "title": "Současné projekty",
   "description": "Spolupracujeme s vizionářskými společnostmi, od inovativních startupů až po korporace z Fortune 100.",
   "placeholderTitle": "Název projektu",
-  "placeholderDescription": "Popis projektu bude zde"
+  "placeholderDescription": "Popis projektu bude zde",
+  "view": "Detail"
 }
