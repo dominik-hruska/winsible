@@ -1,7 +1,31 @@
-# Vue 3 + Vite
+# Winsible
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Bilingual (Czech and English) website of Winsible, a PR agency: who they are, their services and selected clients, told as one continuous scroll.
 
-## Recommended IDE Setup
+**Live site:** https://winsible.netlify.app
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+![Winsible homepage](docs/preview.webp)
+
+## Stack
+
+Vue 3, Vite, vue-i18n, GSAP, Lenis, SCSS. Deployed on Netlify.
+
+## What's inside
+
+- Scroll-driven animation with GSAP and Lenis smooth scrolling. Components clean up their animations with `gsap.context`.
+- Respects `prefers-reduced-motion`: smooth scrolling is turned off, and switching the system setting during a visit reloads the page in the matching mode (`src/main.js`).
+- Custom cursor (`src/components/Cursor.vue`) and a `v-magnetic` directive for buttons that follow the pointer (`src/directives/magnetic.js`).
+- Czech and English copy in one JSON file per section (`src/locales`), with an animated language switch (`src/motion/localeSwitch.js`).
+
+## Run locally
+
+```bash
+yarn install
+yarn dev       # development server
+yarn build     # production build in dist/
+yarn preview   # serve the production build
+```
+
+---
+
+© Dominik Hruška. All rights reserved. The Winsible brand, copy and client logos belong to their owners.
